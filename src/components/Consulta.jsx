@@ -122,7 +122,6 @@ export default function Consulta() {
     carregarDespesas();
   }
 
-  // Cálculo do total
   const total = despesas.reduce((acc, d) => acc + parseFloat(d.valor || 0), 0);
 
   return (
@@ -133,7 +132,14 @@ export default function Consulta() {
         <div className="col-md-2">
           <select id="ano" className="form-control" value={filtro.ano} onChange={handleFiltroChange}>
             <option value="">Ano</option>
-            <option value="2018">2018</option>
+            {Array.from({ length: 30 }, (_, i) => {
+              const ano = new Date().getFullYear() - i;
+              return (
+                <option key={ano} value={ano}>
+                  {ano}
+                </option>
+              );
+            })}
           </select>
         </div>
 
@@ -150,7 +156,7 @@ export default function Consulta() {
 
         <div className="col-md-2">
           <input
-            type="text"
+            type="number"
             id="dia"
             className="form-control"
             placeholder="Dia"
@@ -231,7 +237,12 @@ export default function Consulta() {
                 </td>
                 <td>{tipos[d.tipo]}</td>
                 <td>{d.descricao}</td>
-                <td>R$ {parseFloat(d.valor).toFixed(2)}</td>
+                <td>
+                    {new Intl.NumberFormat('pt-BR', {
+                      style: 'currency',
+                      currency: 'BRL'
+                    }).format(parseFloat(d.valor))}
+                  </td>
                 <td>
                   <button className="btn btn-warning" onClick={() => abrirModalEditar(d)}>
                     <i className="bi bi-pencil-square"></i>
@@ -248,7 +259,14 @@ export default function Consulta() {
         </tbody>
       </table>
 
-      <h4>Total: R$ {total.toFixed(2)}</h4>
+      <h4>
+        Total:{' '}
+        {new Intl.NumberFormat('pt-BR', {
+          style: 'currency',
+          currency: 'BRL'
+        }).format(total)}
+      </h4>
+
 
       {/* Modal Edição */}
       {modalEditar.show && (
@@ -272,7 +290,7 @@ export default function Consulta() {
                       Ano
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       id="ano"
                       className="form-control"
                       value={editDespesa?.ano || ''}
@@ -285,7 +303,7 @@ export default function Consulta() {
                       Mês
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       id="mes"
                       className="form-control"
                       value={editDespesa?.mes || ''}
@@ -298,7 +316,7 @@ export default function Consulta() {
                       Dia
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       id="dia"
                       className="form-control"
                       value={editDespesa?.dia || ''}
@@ -337,7 +355,7 @@ export default function Consulta() {
                       Valor
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       id="valor"
                       className="form-control"
                       value={editDespesa?.valor || ''}

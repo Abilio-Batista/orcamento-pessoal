@@ -40,7 +40,6 @@ export default function Cadastro() {
       return;
     }
 
-    // Gravar no localStorage
     let id = localStorage.getItem('id');
     id = id ? parseInt(id) + 1 : 1;
     localStorage.setItem(id, JSON.stringify(despesa));
@@ -74,7 +73,14 @@ export default function Cadastro() {
         <div className="col-md-2">
           <select id="ano" className="form-control" value={despesa.ano} onChange={handleChange}>
             <option value="">Ano</option>
-            <option value="2018">2018</option>
+            {Array.from({ length: 30 }, (_, i) => {
+              const ano = new Date().getFullYear() - i;
+              return (
+                <option key={ano} value={ano}>
+                  {ano}
+                </option>
+              );
+            })}
           </select>
         </div>
         <div className="col-md-2">
@@ -89,7 +95,7 @@ export default function Cadastro() {
         </div>
         <div className="col-md-2">
           <input
-            type="text"
+            type="number"
             id="dia"
             className="form-control"
             placeholder="Dia"
@@ -132,7 +138,7 @@ export default function Cadastro() {
         </div>
         <div className="col-md-2 d-flex justify-content-end">
           <button className="btn btn-primary" onClick={salvarDespesa}>
-            <i className="fas fa-plus"></i>
+            <i className="fas fa-plus"></i> 
           </button>
         </div>
       </div>

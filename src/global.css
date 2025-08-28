@@ -1,0 +1,27 @@
+body{
+    background-color: #F1F4EF !important;
+}
+
+.title-underline {
+  position: relative;
+}
+
+.title-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  width: 65%;
+  height: 2px;
+  background: #000;
+   background: linear-gradient(
+    to right,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+  box-shadow: 0 2px 8px #000;
+  border-radius: 100px;
+}
